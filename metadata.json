@@ -1,0 +1,6 @@
+{
+  "name": "Unity Earning Invoice Generator",
+  "description": "Professional automatic invoice generator and live A4 preview for Unity Earning team accounts with instant PDF download and clipboard integration.",
+  "requestFramePermissions": ["clipboard-read", "clipboard-write"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
