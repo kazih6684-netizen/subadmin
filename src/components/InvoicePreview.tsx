@@ -82,7 +82,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
   return (
     <div
       ref={innerRef}
-      className="invoice-preview-root bg-white w-full max-w-[420px] mx-auto rounded-2xl border border-slate-200/90 shadow-lg select-text overflow-hidden leading-normal"
+      className="invoice-preview-root bg-transparent w-full max-w-[420px] mx-auto rounded-2xl shadow-lg select-text overflow-hidden leading-normal"
     >
       {/* ===================== FORMAL NAVY HEADER ===================== */}
       <div className="bg-[#0f2b5b] text-white px-4 sm:px-5 py-2.5 sm:py-3 rounded-t-2xl">
@@ -108,7 +108,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
       </div>
 
       {/* ===================== MAIN DOCUMENT BODY ===================== */}
-      <div className="px-4 sm:px-5 pt-2.5 pb-2 space-y-2.5">
+      <div className="bg-white px-4 sm:px-5 pt-2.5 pb-2 space-y-2.5">
         {/* Highlight Summary Strip (mirrors reference receipt band) */}
         <div className="bg-[#eff3f8] rounded-sm px-3 sm:px-3.5 py-1.5 flex items-center justify-between gap-3">
           <div className="min-w-0">

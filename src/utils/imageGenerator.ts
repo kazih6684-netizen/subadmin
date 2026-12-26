@@ -44,6 +44,7 @@ export async function downloadInvoiceAsImage(
     style: {
       boxShadow: 'none',
       margin: '0px',
+      border: 'none',
     },
   };
 
