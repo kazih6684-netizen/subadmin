@@ -98,7 +98,7 @@ export const AdminSettingsModal: React.FC<AdminSettingsModalProps> = ({
                   type="text"
                   value={config.invoiceNumber}
                   onChange={(e) => onUpdateConfig({ invoiceNumber: e.target.value })}
-                  placeholder="UE-TT-000001"
+                  placeholder="UE-2407681"
                   className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/50 font-mono font-bold text-slate-900 focus:bg-white focus:border-blue-600 outline-none"
                 />
               </div>
@@ -258,7 +258,7 @@ export const AdminSettingsModal: React.FC<AdminSettingsModalProps> = ({
                 <div>
                   <div className="font-bold text-slate-900">Admin Signature</div>
                   <div className="text-xs text-slate-500">
-                    {config.customSignatureUrl ? 'Custom signature active' : 'Default Jihad calligraphy signature'}
+                    {config.customSignatureUrl ? 'Custom signature active' : 'Default Jihadul Islam (Admin) signature'}
                   </div>
                 </div>
               </div>

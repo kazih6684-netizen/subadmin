@@ -95,15 +95,17 @@ export default function App() {
 
   const [invoiceCounter, setInvoiceCounter] = useState<number>(() => {
     const saved = localStorage.getItem('ue_invoice_counter');
-    return saved ? parseInt(saved, 10) : 1;
+    const parsed = saved ? parseInt(saved, 10) : 2407681;
+    return Number.isFinite(parsed) && parsed >= 2407681 ? parsed : 2407681;
   });
 
   const [config, setConfig] = useState<InvoiceAdminConfig>(() => {
     const savedLogo = localStorage.getItem('ue_custom_logo');
-    const defaultPrefix = formData.accountType === 'Team Trainer' ? 'UE-TT' : 'UE-TL';
-    const initCounter = parseInt(localStorage.getItem('ue_invoice_counter') || '1', 10);
+    const savedCounter = localStorage.getItem('ue_invoice_counter');
+    const parsedCounter = savedCounter ? parseInt(savedCounter, 10) : 2407681;
+    const initCounter = Number.isFinite(parsedCounter) && parsedCounter >= 2407681 ? parsedCounter : 2407681;
     return {
-      invoiceNumber: `${defaultPrefix}-${String(initCounter).padStart(6, '0')}`,
+      invoiceNumber: `UE-${initCounter}`,
       invoiceDate: currentDates.dateStr,
       paymentDate: currentDates.fullDateTimeStr,
       registrationFee: 599,
@@ -151,21 +153,10 @@ export default function App() {
     setIsSaved(false);
   }, [formData]);
 
-  // Sync invoice number prefix when account type changes if not manually modified
+  // Persist invoice counter updates
   useEffect(() => {
-    const prefix = formData.accountType === 'Team Trainer' ? 'UE-TT' : 'UE-TL';
-    const currentNum = String(invoiceCounter).padStart(6, '0');
-    setConfig((prev) => {
-      // If current invoiceNumber matches either prefix format, update prefix
-      if (prev.invoiceNumber.startsWith('UE-TT-') || prev.invoiceNumber.startsWith('UE-TL-')) {
-        return {
-          ...prev,
-          invoiceNumber: `${prefix}-${currentNum}`,
-        };
-      }
-      return prev;
-    });
-  }, [formData.accountType, invoiceCounter]);
+    localStorage.setItem('ue_invoice_counter', String(invoiceCounter));
+  }, [invoiceCounter]);
 
   // Save history to localStorage
   useEffect(() => {
@@ -234,8 +225,7 @@ export default function App() {
     setInvoiceCounter(nextCounter);
     localStorage.setItem('ue_invoice_counter', String(nextCounter));
 
-    const prefix = formData.accountType === 'Team Trainer' ? 'UE-TT' : 'UE-TL';
-    const newNum = `${prefix}-${String(nextCounter).padStart(6, '0')}`;
+    const newNum = `UE-${nextCounter}`;
     const newDates = getFormattedDate();
 
     setConfig((prev) => ({
@@ -326,7 +316,7 @@ export default function App() {
         {/* Brand Bar / Settings Access */}
         <div className="flex items-center justify-between px-1 no-print">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-blue-900 text-white font-black text-xs flex items-center justify-center shadow-xs">
+            <div className="w-7 h-7 rounded-lg bg-[#0f2b5b] text-white font-bold text-xs flex items-center justify-center shadow-2xs">
               UE
             </div>
             <span className="text-sm font-extrabold text-slate-800">
@@ -412,11 +402,10 @@ export default function App() {
           setConfig((prev) => ({ ...prev, ...updates }));
         }}
         onResetToDefaults={() => {
-          const defaultPrefix = formData.accountType === 'Team Trainer' ? 'UE-TT' : 'UE-TL';
           const dates = getFormattedDate();
           localStorage.removeItem('ue_custom_logo');
           setConfig({
-            invoiceNumber: `${defaultPrefix}-${String(invoiceCounter).padStart(6, '0')}`,
+            invoiceNumber: `UE-${invoiceCounter}`,
             invoiceDate: dates.dateStr,
             paymentDate: dates.fullDateTimeStr,
             registrationFee: 599,

@@ -12,7 +12,7 @@ export function generateInvoiceImageFilename(
 
   const invoiceNum = config.invoiceNumber
     ? config.invoiceNumber.replace(/[^a-zA-Z0-9]/g, '_')
-    : '000001';
+    : 'UE_2407681';
 
   return `Unity_Earning_${accountTypeFormatted}_Invoice_${invoiceNum}.${extension}`;
 }
@@ -39,7 +39,7 @@ export async function downloadInvoiceAsImage(
   const options = {
     pixelRatio: 3, // High DPI for crisp text and graphics
     backgroundColor: format === 'jpg' ? '#ffffff' : undefined,
-    cacheBust: true,
+    cacheBust: false,
     skipFonts: true, // Prevents SecurityError on cross-origin Google Fonts stylesheets
     style: {
       boxShadow: 'none',
